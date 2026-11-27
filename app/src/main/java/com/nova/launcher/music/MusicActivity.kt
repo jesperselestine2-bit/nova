@@ -72,7 +72,7 @@ private fun MusicScreen(onBack: () -> Unit, player: () -> MediaController?, play
     var playing by remember { mutableStateOf(false) }
     var title by remember { mutableStateOf("Nothing playing") }
     fun scan() {
-        val collection = MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
+        val collection = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
         val rows = mutableListOf<Track>()
         context.contentResolver.query(collection, arrayOf(MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST),
             "${MediaStore.Audio.Media.IS_MUSIC} != 0", null, "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC")?.use { c ->
